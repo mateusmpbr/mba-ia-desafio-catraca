@@ -74,9 +74,9 @@
       "id": "F07",
       "name": "Painel do evento",
       "wave": 4,
-      "status": "pending",
+      "status": "in_progress",
       "dir": "docs/features/F07-painel",
-      "branch": null,
+      "branch": "feat/F07-painel",
       "pr": null,
       "latestReport": null
     }
