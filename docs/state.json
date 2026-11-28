@@ -24,11 +24,11 @@
       "id": "F02",
       "name": "Eventos do organizador",
       "wave": 2,
-      "status": "in_review",
+      "status": "done",
       "dir": "docs/features/F02-eventos",
       "branch": "main",
       "pr": null,
-      "latestReport": null
+      "latestReport": "docs/features/F02-eventos/reports/2026-11-27-2325-avaliacao.md"
     },
     {
       "id": "F03",
