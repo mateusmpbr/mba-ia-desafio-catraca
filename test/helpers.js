@@ -123,3 +123,32 @@ export async function publishedEvent(app, overrides = {}, orgClient) {
   await publishVia(org, id);
   return { id, org };
 }
+
+/** Gateway controlado pelo teste: cada authorize fica pendente até resolve(ticketId, approved). */
+export function createManualGateway() {
+  const pending = new Map();
+  return {
+    name: 'manual',
+    calls: [],
+    authorize({ ticketId, cardNumber }) {
+      this.calls.push({ ticketId, cardNumber });
+      return new Promise((resolve) => pending.set(ticketId, resolve));
+    },
+    resolve(ticketId, approved) {
+      const r = pending.get(ticketId);
+      if (!r) throw new Error(`sem autorização pendente para ${ticketId}`);
+      pending.delete(ticketId);
+      r({ approved });
+    },
+    pendingIds: () => [...pending.keys()],
+    stop() {},
+  };
+}
+
+/** Status de um ingresso direto no banco. */
+export const ticketStatus = (app, id) => app.db.prepare('SELECT status FROM tickets WHERE id = ?').get(id)?.status;
+
+/** Compra direta pelo serviço de F03 (canal partner), sem depender da API HTTP de F04. */
+export function buyDirect(app, eventId, cardNumber = '4000000000000001', email = 'buyer@example.com') {
+  return app.deps.purchase({ eventId, buyerEmail: email, cardNumber, userId: null, channel: 'partner' });
+}

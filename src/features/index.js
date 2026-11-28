@@ -2,5 +2,6 @@
 // A ordem importa: setup roda na ordem da lista e a primeira rota que casa vence.
 import accounts from './accounts/index.js';
 import events from './events/index.js';
+import tickets from './tickets/index.js';
 
-export const features = [accounts, events];
+export const features = [accounts, events, tickets];
