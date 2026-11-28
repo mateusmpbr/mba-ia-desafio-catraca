@@ -54,7 +54,7 @@
       "id": "F05",
       "name": "Check-in",
       "wave": 4,
-      "status": "in_progress",
+      "status": "in_review",
       "dir": "docs/features/F05-checkin",
       "branch": "feat/F05-checkin",
       "pr": null,
