@@ -64,9 +64,9 @@
       "id": "F06",
       "name": "Cancelamento de evento",
       "wave": 4,
-      "status": "pending",
+      "status": "in_progress",
       "dir": "docs/features/F06-cancelamento",
-      "branch": null,
+      "branch": "feat/F06-cancelamento",
       "pr": null,
       "latestReport": null
     },
