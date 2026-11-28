@@ -1,0 +1,84 @@
+{
+  "project": "catraca",
+  "description": "Estado do projeto: status de cada feature e o relatório de avaliação mais recente. Atualize a cada mudança de status.",
+  "statusValues": [
+    "pending",
+    "in_progress",
+    "in_review",
+    "changes_requested",
+    "done"
+  ],
+  "updatedAt": "2026-11-27",
+  "features": [
+    {
+      "id": "F01",
+      "name": "Fundação, harness e contas",
+      "wave": 1,
+      "status": "in_review",
+      "dir": "docs/features/F01-fundacao",
+      "branch": "main",
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F02",
+      "name": "Eventos do organizador",
+      "wave": 2,
+      "status": "pending",
+      "dir": "docs/features/F02-eventos",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F03",
+      "name": "Vitrine, compra e gateway",
+      "wave": 3,
+      "status": "pending",
+      "dir": "docs/features/F03-compra",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F04",
+      "name": "API de parceiros",
+      "wave": 4,
+      "status": "pending",
+      "dir": "docs/features/F04-api-parceiros",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F05",
+      "name": "Check-in",
+      "wave": 4,
+      "status": "pending",
+      "dir": "docs/features/F05-checkin",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F06",
+      "name": "Cancelamento de evento",
+      "wave": 4,
+      "status": "pending",
+      "dir": "docs/features/F06-cancelamento",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F07",
+      "name": "Painel do evento",
+      "wave": 4,
+      "status": "pending",
+      "dir": "docs/features/F07-painel",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+name: catraca
+
+services:
+  app:
+    build: .
+    image: catraca-app:local
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATABASE_PATH: /data/catraca.db
+      # Chave da API de parceiros (documentada no README). Não há chave de pagamento: o gateway é simulado.
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-partner-dev-key}
+      GATEWAY_DELAY_SCALE: ${GATEWAY_DELAY_SCALE:-1}
+    volumes:
+      - catraca-data:/data
+    stop_grace_period: 5s
+    restart: "no"
+
+volumes:
+  catraca-data:
