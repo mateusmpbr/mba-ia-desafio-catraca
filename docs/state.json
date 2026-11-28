@@ -14,11 +14,11 @@
       "id": "F01",
       "name": "Fundação, harness e contas",
       "wave": 1,
-      "status": "in_review",
+      "status": "done",
       "dir": "docs/features/F01-fundacao",
       "branch": "main",
       "pr": null,
-      "latestReport": null
+      "latestReport": "docs/features/F01-fundacao/reports/2026-11-27-2323-avaliacao.md"
     },
     {
       "id": "F02",
