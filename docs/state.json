@@ -34,11 +34,11 @@
       "id": "F03",
       "name": "Vitrine, compra e gateway",
       "wave": 3,
-      "status": "in_review",
+      "status": "done",
       "dir": "docs/features/F03-compra",
       "branch": "main",
       "pr": null,
-      "latestReport": null
+      "latestReport": "docs/features/F03-compra/reports/2026-11-27-2335-avaliacao.md"
     },
     {
       "id": "F04",
