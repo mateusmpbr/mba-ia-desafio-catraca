@@ -8,7 +8,7 @@
     "changes_requested",
     "done"
   ],
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-28",
   "features": [
     {
       "id": "F01",
@@ -44,41 +44,41 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": 4,
-      "status": "in_review",
+      "status": "done",
       "dir": "docs/features/F04-api-parceiros",
       "branch": "feat/F04-api-parceiros",
       "pr": "https://github.com/mateusmpbr/mba-ia-desafio-catraca/pull/1",
-      "latestReport": null
+      "latestReport": "docs/features/F04-api-parceiros/reports/2026-11-27-2357-avaliacao.md"
     },
     {
       "id": "F05",
       "name": "Check-in",
       "wave": 4,
-      "status": "in_review",
+      "status": "done",
       "dir": "docs/features/F05-checkin",
       "branch": "feat/F05-checkin",
       "pr": "https://github.com/mateusmpbr/mba-ia-desafio-catraca/pull/2",
-      "latestReport": null
+      "latestReport": "docs/features/F05-checkin/reports/2026-11-27-2356-avaliacao.md"
     },
     {
       "id": "F06",
       "name": "Cancelamento de evento",
       "wave": 4,
-      "status": "in_review",
+      "status": "done",
       "dir": "docs/features/F06-cancelamento",
       "branch": "feat/F06-cancelamento",
       "pr": "https://github.com/mateusmpbr/mba-ia-desafio-catraca/pull/3",
-      "latestReport": null
+      "latestReport": "docs/features/F06-cancelamento/reports/2026-11-27-2356-avaliacao.md"
     },
     {
       "id": "F07",
       "name": "Painel do evento",
       "wave": 4,
-      "status": "in_review",
+      "status": "done",
       "dir": "docs/features/F07-painel",
       "branch": "feat/F07-painel",
       "pr": "https://github.com/mateusmpbr/mba-ia-desafio-catraca/pull/4",
-      "latestReport": null
+      "latestReport": "docs/features/F07-painel/reports/2026-11-27-2357-avaliacao.md"
     }
   ]
 }
