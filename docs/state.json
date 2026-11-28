@@ -24,9 +24,9 @@
       "id": "F02",
       "name": "Eventos do organizador",
       "wave": 2,
-      "status": "pending",
+      "status": "in_review",
       "dir": "docs/features/F02-eventos",
-      "branch": null,
+      "branch": "main",
       "pr": null,
       "latestReport": null
     },

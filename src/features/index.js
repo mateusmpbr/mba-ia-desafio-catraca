@@ -1,6 +1,6 @@
-// Registro de features. Cada módulo: { name, register(router, deps), managementSections? }.
-// A ordem importa: a primeira rota que casa vence.
+// Registro de features. Cada módulo: { name, setup?, register(router, deps), managementSections?, start?, stop? }.
+// A ordem importa: setup roda na ordem da lista e a primeira rota que casa vence.
 import accounts from './accounts/index.js';
-import shell from './shell/index.js';
+import events from './events/index.js';
 
-export const features = [accounts, shell];
+export const features = [accounts, events];

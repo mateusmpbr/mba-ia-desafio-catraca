@@ -7,11 +7,13 @@ PRD: [F03](../../PRD.md#f03--vitrine-compra-e-gateway). Wave 3. Consome `P-F01.2
 ### Módulo
 
 `src/features/tickets/`: `repo.js`, `seats.js`, `purchase.js`, `gateway.js` (simulado), `payments.js`
-(orquestra gateway → ingresso), `labels.js`, `views.js`, `index.js`. Substitui a rota `/` da casca.
+(orquestra gateway → ingresso), `labels.js`, `views.js`, `index.js`. A vitrine `GET /` é de F02; F03 fornece `deps.showcase.renderItem`
+(vagas + formulário de compra ou `Ingressos esgotados`) e usa `renderShowcase` para responder às tentativas.
 
 `setup(deps)` publica os serviços para as outras features:
 
 ```js
+deps.showcase = { renderItem(event, user) }                                 // gancho P-F02.5
 deps.seats    = { occupiedSeats(db, eventId), seatSummary(db, event) }     // P-F03.2
 deps.tickets  = { getTicket, getTicketByCode, listTicketsByUser, countTicketsByStatus,
                   applyGatewayResult, cancelEventTickets }                    // P-F03.3, P-F03.4

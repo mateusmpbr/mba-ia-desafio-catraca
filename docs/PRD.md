@@ -76,6 +76,7 @@ com URL própria e o registro de seções da página de gestão, que as features
 - `P-F02.2` Página de gestão `GET /org/events/:id` (R04), que compõe as `managementSections` de todos os módulos registrados, e helper `loadOwnedEventOr404` para rotas `POST /org/events/:id/*`.
 - `P-F02.3` Regra de edição: evento `cancelled` não é editável nem publicável; preço e lotação vigentes ficam no evento.
 - `P-F02.4` Gancho de lotação: `occupiedSeats(db, eventId)` é consultado na edição (fornecido por F03 via `deps.seats`; antes de F03, zero).
+- `P-F02.5` Vitrine `GET /` com os eventos à venda (`listPublishedEvents`) e o gancho `deps.showcase.renderItem(event, user)` para o widget de compra (fornecido por F03), mais `renderShowcase(req, res, deps, { status, error })`.
 
 **Consome**: `P-F01.1`, `P-F01.2`, `P-F01.3`, `P-F01.5`.
 
@@ -99,7 +100,7 @@ assíncrono, transições de ingresso e "Meus ingressos".
 - `P-F03.4` Transições guardadas: `applyGatewayResult(db, ticketId, approved)` só altera ingresso `pending` (R08, R11); `cancelEventTickets(db, eventId)` muda `confirmed→refunded` e `pending→cancelled` (para F06).
 - `P-F03.5` Gateway simulado assíncrono (`src/features/tickets/gateway.js`), com atraso escalável por `GATEWAY_DELAY_SCALE` (padrão 1) e recuperação de pendentes no boot.
 
-**Consome**: `P-F01.2`, `P-F01.3`, `P-F02.1`, `P-F02.3`.
+**Consome**: `P-F01.2`, `P-F01.3`, `P-F02.1`, `P-F02.3`, `P-F02.4`, `P-F02.5`.
 
 **Critérios de aceite**
 - `AC-F03.1` A vitrine lista só eventos `published` com nome, data, local, preço e vagas disponíveis (R02, R05).

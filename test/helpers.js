@@ -95,3 +95,31 @@ export async function waitFor(fn, { timeout = 3000, interval = 20 } = {}) {
     await sleep(interval);
   }
 }
+
+/** "YYYY-MM-DDTHH:MM" em São Paulo, `days` dias a partir de agora (negativo = passado). */
+export function localDateTime(days) {
+  const d = new Date(Date.now() + days * 86_400_000 - 3 * 3_600_000);
+  return d.toISOString().slice(0, 16);
+}
+
+/** Cria um evento via formulário como o organizador logado em `client`; retorna o id. */
+export async function createEventVia(client, overrides = {}) {
+  const form = { name: 'Evento Teste', startsAt: localDateTime(30), venue: 'Bar do Teste', capacity: '2', price: '100,00', ...overrides };
+  const r = await client.post('/org/events', form);
+  if (r.status !== 303) throw new Error(`criação falhou: ${r.status} ${r.text.slice(0, 300)}`);
+  return r.location.split('/').pop().split('?')[0];
+}
+
+export async function publishVia(client, eventId) {
+  const r = await client.post(`/org/events/${eventId}/publish`, {});
+  if (r.status !== 303) throw new Error(`publicação falhou: ${r.status}`);
+}
+
+/** Organizador A logado + evento publicado. */
+export async function publishedEvent(app, overrides = {}, orgClient) {
+  const org = orgClient ?? app.client();
+  if (!orgClient) await org.login(SEED.orgA);
+  const id = await createEventVia(org, overrides);
+  await publishVia(org, id);
+  return { id, org };
+}

@@ -5,8 +5,12 @@ PRD: [F02](../../PRD.md#f02--eventos-do-organizador). Wave 2. Consome `P-F01.1`,
 ## Decisões técnicas
 
 - Módulo `src/features/events/` com `repo.js` (acesso a dados), `service.js` (validação e regras),
-  `views.js` (HTML) e `index.js` (rotas e registro). Substitui a rota `/org` da casca (o módulo `shell`
-  deixa de registrar `/org`).
+  `views.js` (HTML) e `index.js` (rotas e registro). Assume as rotas `/` (vitrine) e `/org` da casca de F01,
+  que é removida.
+- **Vitrine (R02)**: `GET /` lista `listPublishedEvents` (só `published`) com nome, data, local e preço; cada
+  item chama o gancho `deps.showcase.renderItem(event, user)` (padrão vazio; F03 fornece o widget de compra
+  e as vagas). `renderShowcase(req, res, deps, { status, error })` permite a F03 re-renderizar a vitrine com
+  um erro no topo (`#purchase-error`).
 - **Status**: `draft` → `published` → `cancelled`. F02 implementa `draft → published`; a transição para
   `cancelled` é de F06, mas a regra "cancelado não edita nem republica" fica aqui (`assertEditable`).
 - **Validação (R01)**: `name` e `venue` não vazios (≤ 200); `startsAt` lido de `datetime-local`
@@ -43,6 +47,7 @@ events(id TEXT PK, organizer_id TEXT NOT NULL REFERENCES users(id), name TEXT NO
 
 | Método | Rota | Efeito |
 |---|---|---|
+| GET | `/` | vitrine (todos) |
 | GET | `/org` | lista os eventos do organizador logado (nome, data, status, link de gestão) |
 | GET | `/org/events/new` | formulário de criação |
 | POST | `/org/events` | cria (`draft`) → 303 `/org/events/{id}`; inválido → 422 com erro |
@@ -59,3 +64,4 @@ Campos do formulário: `name`, `startsAt` (`YYYY-MM-DDTHH:MM`), `venue`, `capaci
 - `loadOwnedEventOr404(deps)` para rotas de ação de outras features; `renderManagementPage(req, res, deps, { status, flash })`.
 - `deps.managementSections` renderizadas na página de gestão.
 - `deps.seats.occupiedSeats` como gancho (padrão zero).
+- `deps.showcase.renderItem` como gancho e `renderShowcase` (P-F02.5).
