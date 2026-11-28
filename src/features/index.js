@@ -3,6 +3,7 @@
 import accounts from './accounts/index.js';
 import events from './events/index.js';
 import tickets from './tickets/index.js';
+import partnerApi from './partner-api/index.js';
 import checkin from './checkin/index.js';
 
-export const features = [accounts, events, tickets, checkin];
+export const features = [accounts, events, tickets, partnerApi, checkin];
