@@ -44,7 +44,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": 4,
-      "status": "in_progress",
+      "status": "in_review",
       "dir": "docs/features/F04-api-parceiros",
       "branch": "feat/F04-api-parceiros",
       "pr": null,
