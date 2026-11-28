@@ -47,7 +47,7 @@
       "status": "in_review",
       "dir": "docs/features/F04-api-parceiros",
       "branch": "feat/F04-api-parceiros",
-      "pr": null,
+      "pr": "https://github.com/mateusmpbr/mba-ia-desafio-catraca/pull/1",
       "latestReport": null
     },
     {
@@ -57,7 +57,7 @@
       "status": "in_review",
       "dir": "docs/features/F05-checkin",
       "branch": "feat/F05-checkin",
-      "pr": null,
+      "pr": "https://github.com/mateusmpbr/mba-ia-desafio-catraca/pull/2",
       "latestReport": null
     },
     {
@@ -67,7 +67,7 @@
       "status": "in_review",
       "dir": "docs/features/F06-cancelamento",
       "branch": "feat/F06-cancelamento",
-      "pr": null,
+      "pr": "https://github.com/mateusmpbr/mba-ia-desafio-catraca/pull/3",
       "latestReport": null
     },
     {
@@ -77,7 +77,7 @@
       "status": "in_review",
       "dir": "docs/features/F07-painel",
       "branch": "feat/F07-painel",
-      "pr": null,
+      "pr": "https://github.com/mateusmpbr/mba-ia-desafio-catraca/pull/4",
       "latestReport": null
     }
   ]
